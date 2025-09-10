@@ -30,6 +30,7 @@ export const idOrKeySchema = () => z.union([issueKeySchema(), issueIdSchema()]);
 // Environment validation
 export const envSchema = z.object({
   TEMPO_API_TOKEN: z.string().min(1, 'TEMPO_API_TOKEN is required'),
+  TEMPO_ACCOUNT_TOPIC: z.string().optional(),
   JIRA_BASE_URL: z.string().min(1, 'JIRA_BASE_URL is required'),
   JIRA_API_TOKEN: z.string().min(1, 'JIRA_API_TOKEN is required'),
   JIRA_EMAIL: z.string().min(1, 'JIRA_EMAIL is required'),
@@ -133,7 +134,11 @@ export interface WorklogError {
 }
 
 export interface Config {
-  tempoApi: { baseUrl: string; token: string };
+  tempoApi: {
+    baseUrl: string;
+    token: string;
+    accountTopic: string;
+  };
   jiraApi: {
     baseUrl: string;
     token: string;

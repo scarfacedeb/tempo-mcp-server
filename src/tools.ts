@@ -148,7 +148,7 @@ export async function createWorklog(
       description,
       ...(startTime && { startTime: `${startTime}:00` }),
       ...(account && {
-        attributes: [{ key: '_Account_', value: account.key }],
+        attributes: [{ key: config.tempoApi.accountTopic, value: account.key }],
       }),
     };
 
@@ -222,7 +222,9 @@ export async function bulkCreateWorklogs(
           description: entry.description || '',
           ...(entry.startTime && { startTime: `${entry.startTime}:00` }),
           ...(account && {
-            attributes: [{ key: '_Account_', value: account.key }],
+            attributes: [
+              { key: config.tempoApi.accountTopic, value: account.key },
+            ],
           }),
         }));
 

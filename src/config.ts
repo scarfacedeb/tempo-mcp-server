@@ -32,6 +32,7 @@ const config: Config = {
   tempoApi: {
     baseUrl: 'https://api.tempo.io/4',
     token: env.TEMPO_API_TOKEN,
+    accountTopic: env.TEMPO_ACCOUNT_TOPIC || '_Account_',
   },
   jiraApi: {
     baseUrl: env.JIRA_BASE_URL,
