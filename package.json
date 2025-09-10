@@ -35,6 +35,9 @@
     "ai"
   ],
   "author": "Ivelin Ivanov <ivelinivanov1999@gmail.com>",
+  "contributors": [
+    "Filip Kalný <c_fkalny@groupon.com>"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
